@@ -17,6 +17,11 @@ Fast, single-file C++17 code & text search engine with sharded BM25 + 128-dim tr
 ```
 .\zllsiv2.exe "C:\path\to\your\project" -j 1 --workers 2 --web
 
+
+
+
+
+
 ```
 
 3. Open **http://127.0.0.1:8080** in your browser.
@@ -34,6 +39,11 @@ start "" http://127.0.0.1:8080
 zllsiv2.exe "%DIR%" -j 1 --workers 2 --web
 pause
 
+
+
+
+
+
 ```
 
 ## Build from Source
@@ -45,6 +55,11 @@ pause
 g++ -std=c++17 -O2 -static -pthread zllsi_v11_ssl.cpp -lws2_32 -o zllsiv2.exe
 .\zllsiv2.exe --self-test
 
+
+
+
+
+
 ```
 
 **Linux / macOS (with OpenSSL for HTTPS crawling):**
@@ -53,6 +68,11 @@ g++ -std=c++17 -O2 -static -pthread zllsi_v11_ssl.cpp -lws2_32 -o zllsiv2.exe
 g++ -std=c++17 -O3 -pthread zllsi_v11_ssl.cpp -lssl -lcrypto -o zllsi
 ./zllsi --self-test
 
+
+
+
+
+
 ```
 
 **Linux / macOS (zero dependencies, HTTP only):**
@@ -60,6 +80,11 @@ g++ -std=c++17 -O3 -pthread zllsi_v11_ssl.cpp -lssl -lcrypto -o zllsi
 ```
 g++ -std=c++17 -O3 -pthread -DZLLSI_USE_OPENSSL=0 zllsi_v11_ssl.cpp -o zllsi
 ./zllsi --self-test
+
+
+
+
+
 
 ```
 
@@ -175,6 +200,11 @@ When `--api-key` is set, pass `Authorization: Bearer <secret>` or `X-API-Key: <s
 ```
 .\zllsiv2.exe "C:\path\to\project" --no-sync -j 1 --workers 2 --web
 
+
+
+
+
+
 ```
 
 **Change port:**
@@ -182,12 +212,22 @@ When `--api-key` is set, pass `Authorization: Bearer <secret>` or `X-API-Key: <s
 ```
 .\zllsiv2.exe "C:\path\to\project" --no-sync -j 1 --workers 2 --web --port 9000
 
+
+
+
+
+
 ```
 
 **Share on the same Wi-Fi (with password):**
 
 ```
 .\zllsiv2.exe "C:\path\to\project" --no-sync -j 1 --workers 2 --web --bind 0.0.0.0 --port 8080 --api-key my-secret
+
+
+
+
+
 
 ```
 
@@ -198,6 +238,11 @@ Run `ipconfig` on the host PC to get its **IPv4 Address** (e.g. `192.168.1.15`),
 ```
 .\zllsiv2.exe "C:\path\to\project" --no-sync -q "exact phrase" --top 20
 
+
+
+
+
+
 ```
 
 **Crawl a local HTTP site:**
@@ -205,7 +250,30 @@ Run `ipconfig` on the host PC to get its **IPv4 Address** (e.g. `192.168.1.15`),
 ```
 .\zllsiv2.exe http://127.0.0.1:8000 --max-pages 50 --web
 
+
+
+
+
+
 ```
+
+## Benchmarks
+
+Measured on **`v11.0`** (`g++ 12.2 -O3`, 2-core, 7.8 GB RAM Linux VM) using a synthetic 5-language monorepo (**50,000 files**, **5.27 MB**, 25 services, 64 shards):
+
+| Metric | Result | 
+| ----- | ----- | 
+| Cold index build | **5,273.4 ms** (9,481 files/s) | 
+| Save index (cold) | **180.5 ms** | 
+| Warm no-op sync | **162.0 ms** (308,632 files/s, Save: **0.0 ms**) | 
+| Unique symbol search (`NEEDLE_UNIQUE_50K_BENCH_TOKEN`) | **507.2 µs** (1 exact hit) | 
+| Common symbol search (`fetchWithRetry`, top 10) | **2.08 ms** | 
+| Exact phrase search (`"timeout_ms = 250"`, top 10) | **79.4 ms** (disk verification) | 
+| Terms / Postings | **268,363** / **1,159,982** | 
+| Disk index size | **16.03 MB** | 
+| RAM footprint (fresh load / cold) | **45.67 MB** / 52.85 MB | 
+
+> Real-world numbers vary by CPU cores, disk speed, and average file size.
 
 ## Generated Index Files (`zllsi.idx`)
 
@@ -227,4 +295,4 @@ Add `zllsi.idx/` to your project's `.gitignore` if you run it inside a git repo.
 
 * **HTTPS crawl fails on Windows:** Default Windows `.exe` builds disable OpenSSL (`OpenSSL=OFF`). Build on Linux/macOS with `-lssl -lcrypto` for HTTPS crawling.
 
-* **Windows SmartScreen warning:** Normal for unsigned self-compiled `.exe` files. Click **More info → Run anyway**
+* **Windows SmartScreen warning:** Normal for unsigned self-compiled `.exe` files. Click **More info → Run anyway**.
