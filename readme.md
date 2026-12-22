@@ -227,4 +227,4 @@ Add `zllsi.idx/` to your project's `.gitignore` if you run it inside a git repo.
 
 * **HTTPS crawl fails on Windows:** Default Windows `.exe` builds disable OpenSSL (`OpenSSL=OFF`). Build on Linux/macOS with `-lssl -lcrypto` for HTTPS crawling.
 
-* **Windows SmartScreen warning:** Normal for unsigned self-compiled `.exe` files. Click **More info → Run anyway** if you trust the build.
+* **Windows SmartScreen warning:** Normal for unsigned self-compiled `.exe` files. Click **More info → Run anyway**
